@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d25">
+<meta name="description" content="A little celebration for a brand new year. Happy New Year 2027!">
+<title>Happy New Year 2027 ✨</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd98a;--pink:#ff8ec7;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100svh;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 15%,#26356d 0%,#111a43 38%,#080d25 78%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.25;pointer-events:none;z-index:0}body:before{background:#a43b9c;top:-120px;left:-130px}body:after{background:#267bd0;right:-150px;bottom:-130px}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 2.8s infinite alternate}@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:38px 18px}.wrap{width:min(720px,100%);text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#cbd5ff;font-size:.72rem;margin-bottom:18px}
+h1{font-size:clamp(2.7rem,10vw,6.6rem);line-height:.98;margin:0;font-weight:900;letter-spacing:-.055em;background:linear-gradient(120deg,#fff 10%,#ffe3a5 45%,#ff9fce 75%,#b6c9ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 55px #ffb3d522}
+.year{font-size:clamp(4.5rem,19vw,10rem);font-weight:950;line-height:1;margin:8px 0 24px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.8);text-shadow:0 0 55px #ffca7b55;letter-spacing:.04em}
+.card{padding:clamp(24px,6vw,44px);border:1px solid rgba(255,255,255,.2);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));backdrop-filter:blur(18px);box-shadow:0 24px 90px #0005}
+.wish{font-size:clamp(1.05rem,3.4vw,1.35rem);line-height:1.9;color:#f3f3ff;margin:0 auto;max-width:570px}.wish strong{color:var(--gold);font-weight:800}
+.sub{color:#c4cbe9;font-size:.92rem;line-height:1.8;margin:18px auto 0;max-width:520px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+button{font:inherit;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;color:#17142b;font-weight:800;background:linear-gradient(110deg,#ffe6a8,#ff9fcf);box-shadow:0 8px 28px #ff9fcf33;transition:transform .2s}button:hover{transform:translateY(-3px)}button.secondary{color:#fff;background:rgba(255,255,255,.1);border:1px solid #ffffff35;box-shadow:none}
+.count{display:flex;justify-content:center;gap:10px;margin:28px 0 0;flex-wrap:wrap}.unit{min-width:76px;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.075);border:1px solid #ffffff1c}.unit b{display:block;font-size:1.5rem;color:var(--gold);font-variant-numeric:tabular-nums}.unit span{font-size:.68rem;color:#cbd2f3;letter-spacing:.1em;text-transform:uppercase}
+footer{margin-top:28px;color:#929cce;font-size:.75rem;letter-spacing:.08em}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#17142b;padding:11px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;z-index:5;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+@media(max-width:420px){.card{border-radius:22px}.unit{min-width:67px}.eyebrow{letter-spacing:.18em}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div><canvas id="fx"></canvas><div id="toast">Wish copied ✨</div>
+<main><section class="wrap">
+<div class="eyebrow">A new chapter begins</div>
+<h1>Happy New Year</h1>
+<div class="year">2027</div>
+<div class="card">
+<p class="wish">নতুন বছর তোমার জীবনে নিয়ে আসুক <strong>অগণিত হাসি, শান্তি আর সুন্দর মুহূর্ত।</strong><br>পুরোনো সব কষ্ট পেছনে ফেলে, নতুন স্বপ্ন নিয়ে শুরু হোক ২০২৭।</p>
+<p class="sub">May this year bring you new hopes, beautiful memories, good health and endless reasons to smile. Keep shining. ✨</p>
+<div class="count" aria-label="Countdown to 2027">
+<div class="unit"><b id="days">000</b><span>Days</span></div><div class="unit"><b id="hours">00</b><span>Hours</span></div><div class="unit"><b id="mins">00</b><span>Minutes</span></div><div class="unit"><b id="secs">00</b><span>Seconds</span></div>
+</div>
+<div class="actions"><button id="celebrate">Celebrate ✨</button><button class="secondary" id="share">Share this wish ↗</button></div>
+</div>
+<footer>MADE WITH ✦ FOR A BRIGHTER 2027</footer>
+</section></main>
+<script>
+const stars=document.getElementById('stars');for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=Math.random()*.7+.15;stars.appendChild(s)}
+const target=new Date('2027-01-01T00:00:00+06:00').getTime();
+function tick(){let n=Math.max(0,target-Date.now());const vals=[Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(i?2:3,'0'));if(n===0)document.querySelector('.count').style.display='none'}tick();setInterval(tick,1000);
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let bits=[];function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resize();addEventListener('resize',resize);
+function burst(x=innerWidth/2,y=innerHeight/2){for(let i=0;i<100;i++){const a=Math.PI*2*i/100,sp=2+Math.random()*5;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:70+Math.random()*35,color:['#ffd98a','#ff8ec7','#a9c5ff','#ffffff'][i%4],size:2+Math.random()*2})}}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(p=>p.life-->0);for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;ctx.globalAlpha=Math.min(1,p.life/25);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(animate)}animate();
+document.getElementById('celebrate').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.18+Math.random()*.48)),i*180)});
+const message='নতুন বছর তোমার জীবনে নিয়ে আসুক অগণিত হাসি, শান্তি আর সুন্দর মুহূর্ত। Happy New Year 2027! ✨';
+document.getElementById('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'Happy New Year 2027',text:message,url:location.href});else{await navigator.clipboard.writeText(message+' '+location.href);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}}catch(e){}});
+setTimeout(()=>{if(Date.now()>=target)for(let i=0;i<4;i++)setTimeout(()=>burst(innerWidth*(.2+i*.2),innerHeight*.3),i*350)},800);
+</script>
+</body></html>
