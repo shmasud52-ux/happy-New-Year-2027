@@ -25,10 +25,27 @@ footer{margin-top:28px;color:#929cce;font-size:.75rem;letter-spacing:.08em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#17142b;padding:11px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;z-index:5;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
 @media(max-width:420px){.card{border-radius:22px}.unit{min-width:67px}.eyebrow{letter-spacing:.18em}}
+
+/* Extra dreamy effects */
+.wrap{animation:riseIn 1.15s cubic-bezier(.2,.8,.2,1) both}
+.card{animation:cardGlow 5s ease-in-out infinite alternate;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:-120%;left:-45%;width:38%;height:340%;background:linear-gradient(90deg,transparent,#ffffff18,transparent);transform:rotate(25deg);animation:shineSweep 7s ease-in-out infinite;pointer-events:none}
+h1{animation:titleFloat 4s ease-in-out infinite}
+.year{animation:yearGlow 3s ease-in-out infinite alternate}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cardGlow{from{box-shadow:0 24px 70px #0005,0 0 0 #ff8ec700}to{box-shadow:0 24px 90px #0006,0 0 32px #ff8ec71c}}
+@keyframes shineSweep{0%,65%{left:-55%}100%{left:140%}}
+@keyframes titleFloat{50%{transform:translateY(-5px)}}
+@keyframes yearGlow{to{text-shadow:0 0 18px #ffd98a88,0 0 65px #ff8ec766}}
+.float-heart{position:fixed;bottom:-35px;z-index:2;pointer-events:none;color:#ff9fcf;text-shadow:0 0 14px #ff8ec7aa;animation:heartRise linear forwards;opacity:0}
+@keyframes heartRise{0%{transform:translateY(0) rotate(-15deg) scale(.7);opacity:0}12%{opacity:.75}85%{opacity:.55}100%{transform:translateY(-110vh) rotate(25deg) scale(1.25);opacity:0}}
+.shooting-star{position:fixed;z-index:0;top:10%;left:-25%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff,#ffe1a2,transparent);filter:drop-shadow(0 0 5px #fff);transform:rotate(-22deg);animation:shoot 1.2s ease-out forwards;pointer-events:none}
+@keyframes shoot{to{left:125%;top:55%;opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="stars" aria-hidden="true"></div><canvas id="fx"></canvas><div id="toast">Wish copied ✨</div>
+<div id="stars" aria-hidden="true"></div><div id="hearts" aria-hidden="true"></div><canvas id="fx"></canvas><div id="toast">Wish copied ✨</div>
 <main><section class="wrap">
 <div class="eyebrow">A little wish for Tuba ✦</div>
 <h1>Happy New Year</h1>
@@ -53,6 +70,13 @@ function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(p=
 document.getElementById('celebrate').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.18+Math.random()*.48)),i*180)});
 const message='নতুন বছর তোমার জীবনে নিয়ে আসুক অগণিত হাসি, শান্তি আর সুন্দর মুহূর্ত। Happy New Year 2027! ✨';
 document.getElementById('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'Happy New Year 2027',text:message,url:location.href});else{await navigator.clipboard.writeText(message+' '+location.href);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}}catch(e){}});
+
+/* Gentle floating hearts and occasional shooting stars */
+function floatingHeart(){const h=document.createElement('span');h.className='float-heart';h.textContent=Math.random()>.45?'♡':'♥';h.style.left=(Math.random()*100)+'vw';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(8+Math.random()*8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),17000)}
+setInterval(floatingHeart,950);
+function shootingStar(){const s=document.createElement('i');s.className='shooting-star';s.style.top=(5+Math.random()*45)+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}
+setInterval(shootingStar,6500);
+setTimeout(()=>{burst(innerWidth*.5,innerHeight*.27)},900);
 setTimeout(()=>{if(Date.now()>=target)for(let i=0;i<4;i++)setTimeout(()=>burst(innerWidth*(.2+i*.2),innerHeight*.3),i*350)},800);
 </script>
 </body></html>
